@@ -12,6 +12,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const PROGRAM = `// main.mjs — dedupe CSV rows: header once, first occurrence kept, order preserved.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
+// The one /input/<id>.in file names the /output/<id>.out file to write.
 const id = readdirSync('/input').find(f => f.endsWith('.in')).slice(0, -3);
 const lines = readFileSync(\`/input/\${id}.in\`, 'utf8').split('\\n');
 if (lines.at(-1) === '') lines.pop(); // ignore a single trailing empty line
